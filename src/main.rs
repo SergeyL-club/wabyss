@@ -6,6 +6,7 @@ use bevy::{
         settings::{Backends, RenderCreation, WgpuSettings},
     },
 };
+use ui::cursor::VirtualCursorPlugin;
 
 fn main() {
     App::new()
@@ -26,5 +27,8 @@ fn main() {
                     ..default()
                 }),
         )
+        .add_plugins(VirtualCursorPlugin)
         .run();
 }
+
+mod ui;
