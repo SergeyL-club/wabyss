@@ -1,11 +1,7 @@
+use bevy::prelude::*;
+use bevy::render::RenderPlugin;
+use bevy::render::settings::{Backends, RenderCreation, WgpuSettings};
 use bevy::window::WindowPlugin;
-use bevy::{
-    prelude::*,
-    render::{
-        RenderPlugin,
-        settings::{Backends, RenderCreation, WgpuSettings},
-    },
-};
 use ui::cursor::VirtualCursorPlugin;
 
 fn main() {
@@ -28,7 +24,12 @@ fn main() {
                 }),
         )
         .add_plugins(VirtualCursorPlugin)
+        .add_systems(Startup, setup_camera)
         .run();
 }
 
 mod ui;
+
+fn setup_camera(mut commands: Commands) {
+    commands.spawn(Camera2d::default());
+}
