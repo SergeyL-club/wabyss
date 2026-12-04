@@ -137,13 +137,9 @@ pub(super) fn sync_hardware_cursor(
         return;
     }
 
-    // Свободный режим: показываем курсор, grab отключаем
-    if !cursor_options.visible {
-        cursor_options.visible = true;
-    }
-    if cursor_options.grab_mode != bevy::window::CursorGrabMode::None {
-        cursor_options.grab_mode = bevy::window::CursorGrabMode::None;
-    }
+    // Свободный режим: скрываем аппаратный, grab отключаем
+    cursor_options.visible = false;
+    cursor_options.grab_mode = bevy::window::CursorGrabMode::None;
 
     if cursor.initialized
         && cursor.sensitivity_scale < 1.0
