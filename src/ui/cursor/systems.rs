@@ -3,7 +3,7 @@ use bevy::{
     window::{CursorMoved, CursorOptions, PrimaryWindow},
 };
 
-use super::components::{CursorShape, CursorTextures, VirtualCursor, VirtualCursorNode};
+use super::components::{VirtualCursorGrabMode, CursorShape, CursorTextures, VirtualCursor, VirtualCursorNode};
 
 // ШАГ 1: Получаем самую свежую позицию мыши, считаем delta и обновляем VirtualCursor
 pub(super) fn get_mouse_delta(
@@ -21,6 +21,16 @@ pub(super) fn get_mouse_delta(
         cursor.delta = Vec2::ZERO;
         *last_os_pos = None;
         cursor_moved.clear();
+        return;
+    }
+
+    if cursor.grab_mode == VirtualCursorGrabMode::Locked {
+        // Заблокированный курсор: всегда в центре, delta считывается напрямую
+        cursor_moved.read().last().map(|ev| ev.position);
+        let raw_delta = cursor_moved.read().last().map_or(Vec2::ZERO, |ev| ev.position);
+        let scale = cursor.sensitivity_scale.clamp(0.0, 1.0);
+        cursor.delta = raw_delta * scale;
+        cursor.position = Vec2::new(window.width()/2.0, window.height()/2.0);
         return;
     }
 
@@ -78,6 +88,12 @@ pub(super) fn render_virtual_cursor(
         return;
     };
 
+    if cursor.grab_mode == VirtualCursorGrabMode::Locked {
+        // В locked режиме UI-курсор не отображаем
+        *vis = Visibility::Hidden;
+        return;
+    }
+
     match cursor.shape {
         CursorShape::Hidden => {
             *vis = Visibility::Hidden;
@@ -106,11 +122,27 @@ pub(super) fn sync_hardware_cursor(
         if !cursor_options.visible {
             cursor_options.visible = true;
         }
+        cursor_options.grab_mode = bevy::window::CursorGrabMode::None;
         return;
     }
 
-    if cursor_options.visible {
-        cursor_options.visible = false;
+    if cursor.grab_mode == VirtualCursorGrabMode::Locked {
+        // Заблокированный курсор: не показываем, grab в центре
+        if cursor_options.grab_mode != bevy::window::CursorGrabMode::Locked {
+            cursor_options.grab_mode = bevy::window::CursorGrabMode::Locked;
+        }
+        if cursor_options.visible {
+            cursor_options.visible = false;
+        }
+        return;
+    }
+
+    // Свободный режим: показываем курсор, grab отключаем
+    if !cursor_options.visible {
+        cursor_options.visible = true;
+    }
+    if cursor_options.grab_mode != bevy::window::CursorGrabMode::None {
+        cursor_options.grab_mode = bevy::window::CursorGrabMode::None;
     }
 
     if cursor.initialized

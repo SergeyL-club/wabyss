@@ -5,7 +5,7 @@ mod view;
 use bevy::{input::InputSystems, prelude::*, ui::UiSystems};
 
 #[allow(unused_imports)]
-pub use components::{CursorShape, VirtualCursor};
+pub use components::{VirtualCursorGrabMode, CursorShape, VirtualCursor};
 
 pub struct VirtualCursorPlugin;
 
