@@ -1,3 +1,4 @@
+# wabyss - Rust проект с Bevy для виртуального курсора
 [package]
 name = "wabyss"
 version = "0.1.0"

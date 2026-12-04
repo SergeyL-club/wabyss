@@ -1,3 +1,4 @@
+//! Точка входа: инициализация Bevy App, рендерера DX12, камеры и плагина виртуального курсора.
 use bevy::prelude::*;
 use bevy::render::RenderPlugin;
 use bevy::render::settings::{Backends, RenderCreation, WgpuSettings};

@@ -1,3 +1,4 @@
+//! Типы и ресурсы виртуального курсора: VirtualCursor, CursorShape, VirtualCursorGrabMode, текстуры.
 use bevy::prelude::*;
 
 #[allow(dead_code)]

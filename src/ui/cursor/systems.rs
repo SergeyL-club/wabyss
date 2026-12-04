@@ -1,3 +1,4 @@
+//! Системы Bevy: получение delta мыши, рендер UI-курсора, синхронизация аппаратного курсора.
 use bevy::{
     prelude::*,
     window::{CursorMoved, CursorOptions, PrimaryWindow},

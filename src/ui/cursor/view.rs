@@ -1,3 +1,4 @@
+//! Создание UI-узла курсора и генерация текстуры стрелки пиксельно.
 use bevy::{
     asset::RenderAssetUsages,
     prelude::*,

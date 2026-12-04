@@ -1,3 +1,4 @@
+//! Плагин VirtualCursorPlugin: регистрация ресурсов и систем виртуального курсора.
 mod components;
 mod systems;
 mod view;
